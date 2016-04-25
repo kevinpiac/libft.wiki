@@ -33,6 +33,7 @@ In your main file you only have to init a new t_arm structure like:
         t_vector   *arm;
         arm = arm_init(ac, av); //create a fresh structure containing all passed arguments
         arm_debug(arm);         //put the content to show the result
+        return (1);
     }
 ```
 Assuming the exec name is progname, we got:
@@ -52,6 +53,11 @@ Assuming the exec name is progname, we got:
 
 ## OPM (Program's Options Manager)
 
+The Program's Options Manager allows you to easily set an options configuration to any program.
+Combined with the ARM (Argument Manager), it gives your a powerfull single line configuration code.
+
+
+### Structure
 
 ``` C
     typedef struct      s_opm_option
@@ -71,7 +77,12 @@ Assuming the exec name is progname, we got:
     }
 ```
 
+### Example:
+
+After initializing an ARM component, you only have to init an opm_config component and pass it to opm_init function. "Et voilà!". 
+
 ``` C
+//main.c
     int     main(int ac, char **av)
     {
         t_vector        *arm;
@@ -79,13 +90,14 @@ Assuming the exec name is progname, we got:
         t_opm_param     *opm;
     
         arm = arm_init(ac, av);
-        config = opm_config_init("l,r|recursive|R,t,u:");
-        opm = opm_init(arm, config);
-        opm_debug(opm);
-        // opm->p
+        config = opm_config_init("l,r|recursive|R,t,u:"); //init your program config.
+        opm = opm_init(arm, config);  //init opm component, merging ARM and OPM_CONFIG
+        opm_debug(opm);               //allows you to print the magic ;)
         return (1);
     }
 ```
+
+Check the result when calling the program using the above code :
 
 ``` shell
     ./progname -ls --recursive -u Hello firstParam secondParam
