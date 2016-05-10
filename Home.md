@@ -122,4 +122,18 @@ Check the result when calling the program using the above code :
 ```
 
 
-More info available soon.
+### OPM_CONFIG.H
+
+Your can add params to your opm_config_init function as a simple str. But a best pratice would be to create this config in an external file. This file is included in libft package and by the libft.h file.
+
+The opm_config.h file add many required macro to make OPM works
+
+``` C
+#ifndef OPM_CONFIG_H
+# define OPM_CONFIG_H
+# define OPM_ERROR_MSG "add_your_custom_error_message_here"
+# define OPM_PROGNAME "add_your_progname_here"
+# define OPM_CONFIG "y|our|config,i,n,t|his|f,o:|rmat"
+# define OPM_USAGE "[your_options_usage] [your_params_usage]"
+#endif
+```
