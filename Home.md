@@ -137,3 +137,56 @@ The opm_config.h file add many required macro to make OPM works
 # define OPM_USAGE "[your_options_usage] [your_params_usage]"
 #endif
 ```
+
+### Required options and errors messages
+
+By default, when an option is required (x:) the structure set a req_param to true. But for some reasons the parameter is not really required at this time. 
+
+#### Make a option's param required
+To make an option's param required you should add your custom behavior in your program.
+You can for example do:
+''' C
+
+	if (opm_issetoption(opm->config, "o")) //check if user asks for -o option
+	{
+		if (!(opt_param = opm_findoption_param(opm->config, "o")))
+			opm_error("-o (--only) option requires a parameter"); // throw a new exception here...
+	}
+'''
+
+
+As you can see, there is an opm_error() function. This function will exist the program after displaying all the messages contained in the OPM_CONFIG.H file. Plus, if the error_description parameter is passed it will be printed too.
+
+Result example: 
+
+``` C
+//file.c
+	if (opm_issetoption(opm->config, "o")) //check if user asks for -o option
+	{
+		if (!(opt_param = opm_findoption_param(opm->config, "o")))
+			opm_error("-o (--only) option requires a parameter"); // throw a new exception here...
+	}
+
+// output
+OPM has detected an error in your request.
+Error description: -o (--only) option requires a parameter
+usage: ls [-1lraRtfo:c:] [files]
+
+// considering the following opm_config.h file
+#ifndef OPM_CONFIG_H
+# define OPM_CONFIG_H
+# define OPM_ERROR_MSG "OPM has detected an error in your request."
+# define OPM_PROGNAME "ls"
+# define OPM_CONFIG "\
+1\
+l|long,\
+r|reverse,\
+a|All|all,\
+R|Recursive|recursive,\
+t,\
+f|no_sort,\
+o:|only,\
+c:|contains"
+# define OPM_USAGE "[-1lraRtfo:c:] [files]"
+#endif
+```
